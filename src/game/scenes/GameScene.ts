@@ -8,7 +8,6 @@ import type {
   Direction,
   EnemyModel,
   GameModel,
-  GameState,
   Inventory,
   MineEntranceModel,
   MineModel,
@@ -17,7 +16,6 @@ import type {
   ResourceType,
   TileModel,
   TileType,
-  UpgradeLevels,
 } from '../types';
 import { tileToWorld, worldToTile } from '../utils/grid';
 import { clamp, distance, normalize } from '../utils/math';
@@ -1655,34 +1653,6 @@ function seededRandom(seed: string): number {
     h = Math.imul(h, 16777619);
   }
   return ((h >>> 0) % 10000) / 10000;
-}
-
-function tileColor(tile: TileModel): number {
-  switch (tile.type) {
-    case 'empty':
-      return COLORS.emptyTile;
-    case 'denseScrap':
-      return COLORS.denseScrapTile;
-    case 'circuitWaste':
-      return COLORS.circuitTile;
-    case 'alloyChunk':
-      return COLORS.alloyTile;
-    case 'hardJunk':
-      return COLORS.hardJunkTile;
-    case 'scrap':
-    default:
-      return COLORS.scrapTile;
-  }
-}
-
-function resourceColor(type: ResourceType): number {
-  if (type === 'circuit') {
-    return COLORS.dropCircuit;
-  }
-  if (type === 'alloy') {
-    return COLORS.dropAlloy;
-  }
-  return COLORS.dropScrap;
 }
 
 function targetFromDirection(tx: number, ty: number, direction: Direction): { tx: number; ty: number } {
